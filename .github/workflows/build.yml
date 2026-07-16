@@ -1,0 +1,36 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          uv sync
+
+      - name: Build with PyInstaller
+        run: |
+          uv run pyinstaller --noconsole --onefile --collect-all zstandard --collect-all msgpack --name "EggParty-PC-Keyboard" gui.py
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/EggParty-PC-Keyboard.exe

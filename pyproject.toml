@@ -1,0 +1,11 @@
+[project]
+name = "eggparty-pc-keyboard"
+version = "0.1.0"
+description = "蛋仔派对PC自定义按键"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "msgpack>=1.1,<2",
+    "zstandard>=0.23,<1",
+    "pyinstaller"
+]
